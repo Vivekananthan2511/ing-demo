@@ -32,20 +32,20 @@ export const RouterConfig = () => {
         },
       ],
     })),
-    ...privateRoutes.map((route: PrivateRoute) => {
-      const hasAccess = checkAccess(route);
-      return {
-        path: route.path,
-        element: hasAccess ? (
-          withSuspense(route.layout)
-        ) : (
-          <Navigate to="/404" replace />
-        ),
-        children: hasAccess
-          ? [{ index: true, element: withSuspense(route.element) }]
-          : [],
-      };
-    }),
+    // ...privateRoutes.map((route: PrivateRoute) => {
+    //   const hasAccess = checkAccess(route);
+    //   return {
+    //     path: route.path,
+    //     element: hasAccess ? (
+    //       withSuspense(route.layout)
+    //     ) : (
+    //       <Navigate to="/404" replace />
+    //     ),
+    //     children: hasAccess
+    //       ? [{ index: true, element: withSuspense(route.element) }]
+    //       : [],
+    //   };
+    // }),
     {
       path: "*",
       element: <Navigate to="/404" replace />,

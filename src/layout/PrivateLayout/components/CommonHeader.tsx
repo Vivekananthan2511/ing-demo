@@ -4,14 +4,12 @@ import { LogoutIcon, MenuIcon } from "../../../assets";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import type { AppDispatch } from "../../../store";
-import { logout } from "../../../redux/auth/authSlice";
 
 const CommonHeader = ({ handleChange }: CommonHeaderProps) => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   
   const handleLogout = () => {
-    dispatch(logout())
     navigate('/login');
   }
   

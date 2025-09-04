@@ -6,10 +6,7 @@ import { useNavigate } from "react-router-dom";
 const PageNotFound = () => {
     const navigate = useNavigate();
     const isLogin:boolean = isAuthenticated();
-    useEffect(()=>{
-        if(!isLogin)
-            navigate('/login')
-    },[])
+    
     return(
         <Grid container alignItems={"center"} justifyContent={"center"} className={"min-h-screen max-h-screen overflow-hiden"}>
             {isLogin && <Grid size={{xs:12, md:6}} className={"text-center"}>
